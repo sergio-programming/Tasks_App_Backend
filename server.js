@@ -6,6 +6,7 @@ import { connectToDatabase } from './config/db.js';
 import { userRoutes } from './routes/user.routes.js';
 import { authRoutes } from './routes/auth.routes.js';
 import { taskRoutes } from './routes/task.routes.js';
+import { errorHandler } from './middlewares/error.middleware.js';
 
 // Instancia de express
 const app = express();
@@ -26,6 +27,9 @@ app.use(cors({
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/tasks', taskRoutes);
+
+// Manejador de errores
+app.use(errorHandler);
 
 // Conexión a la base de datos
 connectToDatabase();
