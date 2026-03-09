@@ -99,7 +99,7 @@ export const updateUser = async(req, res, next) => {
 
         const { password: _, ...userResponse } = updatedUser;
 
-        return res.status(200).json({
+        res.status(200).json({
             message : "El usuario se ha actualizado correctamente",
             user : userResponse
         })
@@ -124,7 +124,7 @@ export const deleteUser = async(req, res, next) => {
 
         const { password:_, ...userResponse } = deletedUser;
 
-        return res.status(200).json({ 
+        res.status(200).json({ 
             message : "El usuario se ha eliminado correctamente" ,
             user: userResponse
         });
@@ -149,7 +149,7 @@ export const cancelledUser = async(req, res, next) => {
 
         const { password:_, ...userResponse } = userCancelled;
 
-        return res.status(200).json({
+        res.status(200).json({
             message: 'Usuario cancelado correctamente',
             user: userResponse
         });
@@ -174,7 +174,7 @@ export const activateUser = async(req, res, next) => {
 
         const { password:_, ...userResponse } = userActivated;
 
-        return res.status(200).json({
+        res.status(200).json({
             message: 'Usuario activado correctamente',
             user: userResponse
         });
