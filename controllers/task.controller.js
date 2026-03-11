@@ -103,7 +103,7 @@ export const deleteTask = async(req, res, next) => {
             ));
         }
 
-        return res.status(200).json({ 
+        res.status(200).json({ 
             message : "La tarea se ha eliminado correctamente" ,
             task: deletedTask
         });

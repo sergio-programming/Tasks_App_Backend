@@ -19,7 +19,7 @@ export const login = async(req, res, next) => {
             maxAge: 7 * 24 * 60 * 60 * 1000
         });
 
-        return res.status(200).json({
+        res.status(200).json({
             message: 'Inicio de sesión exitoso',
             accessToken,
             user: {
@@ -42,7 +42,7 @@ export const logout = async(req, res, next) => {
             sameSite: 'strict'
         });
 
-        return res.status(200).json({ message: 'Sesión cerrada correctamente' });
+        res.status(200).json({ message: 'Sesión cerrada correctamente' });
     } catch (error) {
         next(error);
     }
